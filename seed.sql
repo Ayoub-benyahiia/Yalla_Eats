@@ -17,3 +17,7 @@ VALUES ('Tajine poulet citron olives', 'tajine', 65.00, 50, 620, 1);
 -- insert with NULL
 INSERT INTO plats (nom, categorie, prix, temps_preparation, calories, nombre_commandes, date_ajout, restaurant_id)
 VALUES ('The a la menthe maison', 'boisson', 15.00, 5, NULL, 90, '2026-05-01', 1);
+
+-- insert names with apostrophe
+INSERT INTO restaurants (nom, pseudo_gerant, type_cuisine, ouvert, date_inscription)
+VALUES ('Sucre d''Or Patisserie', 'nadia_sweet', 'dessert', TRUE, '2026-05-12');
