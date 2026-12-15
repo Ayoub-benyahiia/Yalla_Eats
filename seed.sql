@@ -25,3 +25,11 @@ VALUES ('Sucre d''Or Patisserie', 'nadia_sweet', 'dessert', TRUE, '2026-05-12');
 -- resianiliser cet tables 
 TRUNCATE TABLE plats, restaurants RESTART IDENTITY CASCADE;
 
+-- insert in restaurant table 
+INSERT INTO restaurants (nom, pseudo_gerant, type_cuisine, ouvert, date_inscription) VALUES
+('Dar Tajine Fes', 'karim_chef', 'marocaine', TRUE, '2026-01-15'),
+('Napoli Forno', 'marco_pizzaiolo', 'italienne', TRUE, '2026-02-10'),
+('Casa Smash Burger', 'yassine_grill', 'streetfood', TRUE, '2026-03-05'),
+('Green Bowl Studio', 'salma_fit', 'healthy', FALSE, '2026-04-20'),
+('Sucre d Or Patisserie', 'nadia_sweet', 'dessert', TRUE, '2026-05-12'),
+('Riad Atlas Gourmet', 'omar_atlas', 'marocaine', TRUE, '2026-06-01');
