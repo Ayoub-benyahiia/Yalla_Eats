@@ -21,3 +21,7 @@ VALUES ('The a la menthe maison', 'boisson', 15.00, 5, NULL, 90, '2026-05-01', 1
 -- insert names with apostrophe
 INSERT INTO restaurants (nom, pseudo_gerant, type_cuisine, ouvert, date_inscription)
 VALUES ('Sucre d''Or Patisserie', 'nadia_sweet', 'dessert', TRUE, '2026-05-12');
+
+-- resianiliser cet tables 
+TRUNCATE TABLE plats, restaurants RESTART IDENTITY CASCADE;
+
