@@ -46,6 +46,12 @@ SELECT * FROM plats WHERE id = 6;
 -- Mission 6 (DELETE + RETURNING): Vérifier avec SELECT le plat id = 23, 
 -- puis le supprimer de plats avec RETURNING (id, nom, prix).
 
+SELECT * FROM plats WHERE id = 23 ;
+DELETE FROM plats 
+WHERE id = 23
+RETURNING id,nom,prix ;
+
+
 
 -- Mission 7 (DELETE condition): Vérifier avec SELECT les plats avec nombre_commandes < 20, 
 -- les supprimer en une seule requête, puis vérifier avec SELECT.
