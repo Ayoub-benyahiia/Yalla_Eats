@@ -55,6 +55,9 @@ RETURNING id,nom,prix ;
 
 -- Mission 7 (DELETE condition): Vérifier avec SELECT les plats avec nombre_commandes < 20, 
 -- les supprimer en une seule requête, puis vérifier avec SELECT.
+SELECT * FROM plats WHERE nombre_commandes < 20;
+
+DELETE FROM plats WHERE nombre_commandes < 30 RETURNING id,nom,prix ;
 
 
 -- Mission 8 (INSERT DEFAULT et NULL): Ajouter 1 plat au restaurant id = 2 (nom = 'Calzone Classico', categorie = 'pizza', prix = 65.00, temps_preparation = 25, calories = NULL, restaurant_id = 2) en laissant nombre_commandes et date_ajout en DEFAULT, 
