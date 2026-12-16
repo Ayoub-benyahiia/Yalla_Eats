@@ -34,3 +34,15 @@ SELECT * FROM plats WHERE categorie LIKE 'tajine' OR categorie LIKE 'couscous' O
 SELECT * FROM restaurants WHERE ouvert = FALSE AND type_cuisine ='healthy';
 
 
+-- Niveau 3 — Trier et limiter
+
+-- [ ] Trier les plats du plus récent au plus ancien.
+SELECT * FROM plats WHERE date_ajout < CURRENT_DATE;
+-- [ ] Afficher le Top 5 des plats les plus commandés.
+SELECT * FROM plats ORDER BY nombre_commandes DESC LIMIT 5;
+-- [ ] Afficher les 3 plats les moins chers.
+SELECT * FROM plats ORDER BY prix DESC LIMIT 3;
+-- [ ] Trier par catégorie, puis par nom.
+SELECT * FROM plats ORDER BY categorie,nom;
+-- [ ] Afficher les 10 derniers plats ajoutés.
+SELECT * FROM plats WHERE date_ajout < CURRENT_DATE LIMIT 10;
