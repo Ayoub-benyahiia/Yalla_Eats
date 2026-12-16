@@ -33,9 +33,15 @@ SELECT * FROM plats WHERE categorie ='boisson';
 UPDATE plats 
 SET prix = prix + 02.00
 WHERE categorie = 'boisson';
+
 -- Mission 5 (UPDATE NULL et DEFAULT): Vérifier avec SELECT le plat id = 6, 
 -- mettre calories à NULL et nombre_commandes à DEFAULT en une seule requête, puis vérifier avec SELECT.
-
+SELECT * FROM plats WHERE id = 6;
+UPDATE plats 
+SET nombre_commandes = DEFAULT,
+calories = NULL
+WHERE id = 6 ;
+SELECT * FROM plats WHERE id = 6;
 
 -- Mission 6 (DELETE + RETURNING): Vérifier avec SELECT le plat id = 23, 
 -- puis le supprimer de plats avec RETURNING (id, nom, prix).
