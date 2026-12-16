@@ -71,5 +71,5 @@ SELECT * FROM plats WHERE categorie = 'pizza';
 -- Mission 9 (SELECT filtre, tri, limite): Récupérer nom, categorie, prix des plats avec prix > 50.00, 
 -- trier par prix décroissant (DESC), et limiter à 3 résultats.
 
-
+SELECT nom,categorie,prix FROM plats WHERE prix > 50.00 ORDER BY prix DESC LIMIT 3;
 
