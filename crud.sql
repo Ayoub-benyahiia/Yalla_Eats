@@ -18,7 +18,13 @@ SELECT * FROM plats WHERE id = 7;
 
 -- Mission 3 (UPDATE plusieurs colonnes + calcul): Vérifier avec SELECT le plat id = 1, 
 -- augmenter prix de +5.00 et réduire temps_preparation de 5 en une seule requête, puis vérifier avec SELECT.
+SELECT * FROM plats WHERE id = 1;
+UPDATE plats 
+SET prix = prix + 05.00,
+temps_preparation = temps_preparation - 5
+WHERE id = 1;
 
+SELECT * FROM plats WHERE id = 1;
 
 -- Mission 4 (UPDATE groupé): Vérifier avec SELECT tous les plats de catégorie 'boisson',
 --  augmenter leur prix de +2.00 en une seule requête, puis vérifier avec SELECT.
