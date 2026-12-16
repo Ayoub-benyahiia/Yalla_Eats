@@ -60,8 +60,12 @@ SELECT * FROM plats WHERE nombre_commandes < 20;
 DELETE FROM plats WHERE nombre_commandes < 30 RETURNING id,nom,prix ;
 
 
--- Mission 8 (INSERT DEFAULT et NULL): Ajouter 1 plat au restaurant id = 2 (nom = 'Calzone Classico', categorie = 'pizza', prix = 65.00, temps_preparation = 25, calories = NULL, restaurant_id = 2) en laissant nombre_commandes et date_ajout en DEFAULT, 
+-- Mission 8 (INSERT DEFAULT et NULL): Ajouter 1 plat au restaurant id = 2 (nom = 'Calzone Classico', categorie = 'pizza', prix = 65.00, temps_preparation = 25, calories = NULL, restaurant_id = 2) 
+-- en laissant nombre_commandes et date_ajout en DEFAULT, 
 -- puis vérifier avec SELECT.
+
+INSERT INTO plats(nom, categorie, prix, temps_preparation,restaurant_id) VALUES('Calzone Classico','pizza',65.00,25,2);
+SELECT * FROM plats WHERE categorie = 'pizza';
 
 
 -- Mission 9 (SELECT filtre, tri, limite): Récupérer nom, categorie, prix des plats avec prix > 50.00, 
