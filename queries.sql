@@ -46,3 +46,34 @@ SELECT * FROM plats ORDER BY prix DESC LIMIT 3;
 SELECT * FROM plats ORDER BY categorie,nom;
 -- [ ] Afficher les 10 derniers plats ajoutés.
 SELECT * FROM plats WHERE date_ajout < CURRENT_DATE LIMIT 10;
+
+
+-- Niveau 4 — Calculer
+
+-- [ ] Compter le nombre total de plats.
+SELECT COUNT(*) AS total_plats FROM plats;
+-- [ ] Calculer le prix moyen avec 2 décimales.
+SELECT ROUND(AVG(prix)::numeric,2) FROM plats;
+-- [ ] Afficher le prix minimum et maximum.
+SELECT MAX(prix) AS max , MIN(prix) AS min FROM plats;
+-- [ ] Calculer le nombre total de commandes.
+SELECT SUM(prix) AS chifre_df FROM plats;
+-- [ ] Calculer le temps total de préparation en heures.
+SELECT SUM(temps_preparation) * INTERVAL '1 minute' AS total_time FROM plats;
+-- [ ] Compter les plats du restaurant n°1.
+SELECT * FROM plats WHERE restaurant_id = 1;
+
+
+-- Niveau 5 — Regrouper
+
+-- [ ] Compter les plats par catégorie.
+SELECT categorie, COUNT(*) AS total_plant FROM plats GROUP BY categorie;
+-- [ ] Calculer les commandes par catégorie, de la plus à la moins commandée.
+SELECT categorie, SUM(nombre_commandes) AS total_commande_by_ca FROM plats GROUP BY categorie ORDER BY  total_commande_by_ca DESC;
+-- [ ] Afficher les catégories contenant au moins 3 plats.
+SELECT categorie, COUNT(nom) AS total_plats FROM plats GROUP BY categorie ;
+-- [ ] Compter les plats par restaurant.
+SELECT restaurant_id,COUNT(nom) AS total_plat_by_restaurant FROM plats GROUP BY restaurant_id;
+-- [ ] Afficher les restaurants proposant au moins 5 plats.
+SELECT restaurant_id,COUNT(nom) AS total_plat_by_restaurant FROM plats  GROUP BY restaurant_id HAVING COUNT(nom) >= 5;
+
